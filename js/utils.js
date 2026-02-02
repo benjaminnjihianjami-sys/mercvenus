@@ -3,7 +3,7 @@
 // ===================================
 
 // WhatsApp Integration
-function sendWhatsApp(message, phone = '254112674945') {
+function sendWhatsApp(message, phone = '254734665641') {
     const encodedMessage = encodeURIComponent(message);
     const url = `https://wa.me/${phone}?text=${encodedMessage}`;
     window.open(url, '_blank');
@@ -16,10 +16,19 @@ function handleContactForm(event) {
     const formData = new FormData(event.target);
     const name = formData.get('name');
     const phone = formData.get('phone');
+    const email = formData.get('email');
     const service = formData.get('service');
     const message = formData.get('message');
     
-    const whatsappMessage = `Hi Mercvenus, my name is ${name}. I am interested in ${service}. ${message ? message : ''}`;
+    let whatsappMessage = `Hi Mercvenus, my name is ${name}. I am interested in ${service}.`;
+    whatsappMessage += `\n\nMy Contact Details:\n📱 Phone: ${phone}`;
+    if (email) {
+        whatsappMessage += `\n📧 Email: ${email}`;
+    }
+    if (message) {
+        whatsappMessage += `\n\n💬 Message: ${message}`;
+    }
+    
     sendWhatsApp(whatsappMessage);
 }
 
